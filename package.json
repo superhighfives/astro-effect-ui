@@ -4,31 +4,43 @@
   "description": "Effect UI components as Astro islands: rendered on the server, hydrated in the browser.",
   "license": "MIT",
   "author": "Charlie Gleason <hi@charliegleason.com>",
-  "homepage": "https://github.com/superhighfives/music/tree/main/web/integrations/effect-ui#readme",
+  "homepage": "https://github.com/superhighfives/astro-effect-ui#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/superhighfives/music.git",
-    "directory": "web/integrations/effect-ui"
+    "url": "git+https://github.com/superhighfives/astro-effect-ui.git"
   },
-  "bugs": "https://github.com/superhighfives/music/issues",
-  "keywords": ["astro-integration", "withastro", "astro-component", "effect", "effect-ui", "renderer"],
+  "bugs": "https://github.com/superhighfives/astro-effect-ui/issues",
+  "keywords": [
+    "astro-integration",
+    "withastro",
+    "astro-component",
+    "effect",
+    "effect-ui",
+    "renderer"
+  ],
   "type": "module",
   "exports": {
-    ".": "./index.ts",
-    "./server": "./server.ts",
-    "./client": "./client.ts"
-  },
-  "publishConfig": {
-    "access": "public",
-    "exports": {
-      ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
-      "./server": { "types": "./dist/server.d.ts", "default": "./dist/server.js" },
-      "./client": { "types": "./dist/client.d.ts", "default": "./dist/client.js" }
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "default": "./dist/server.js"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "default": "./dist/client.js"
     }
   },
-  "files": ["dist"],
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist"
+  ],
   "scripts": {
-    "build": "rm -rf dist && ../../node_modules/.bin/tsc -p tsconfig.json",
+    "build": "rm -rf dist && tsc",
     "prepublishOnly": "pnpm run build"
   },
   "peerDependencies": {
@@ -37,6 +49,15 @@
     "effect": "^4"
   },
   "peerDependenciesMeta": {
-    "@effect/ui": { "optional": true }
-  }
+    "@effect/ui": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@effect/ui": "https://pkg.pr.new/Effect-TS/ui/@effect/ui@22128c6",
+    "astro": "^7.4.13",
+    "effect": "^4.1.7",
+    "typescript": "^7.0.2"
+  },
+  "packageManager": "pnpm@10.28.0"
 }
