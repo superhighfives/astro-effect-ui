@@ -5,11 +5,6 @@ island is rendered on the server with `HtmlServer.renderToHtml`, then hydrated
 in the browser from the state the server wrote, so it starts exactly where the
 server left off.
 
-[![Chords, an Effect UI island on music.charliegleason.com: a chord picker beside Ableton Move's pad grid, with C major lit up](docs/chords.png)](https://music.charliegleason.com/chords)
-
-[Chords](https://music.charliegleason.com/chords) on music.charliegleason.com is
-one Effect UI island, rendered and hydrated by this integration.
-
 ## Install
 
 Effect UI isn't on npm yet. Install a snapshot from
